@@ -1,6 +1,7 @@
 # RFC 0021: Committed visual outputs
 
 - **Status:** Accepted (2026-10-29, maintainer approval). Implemented in tools (`odw render`, the `outputs-current` and `outputs-regenerate` hooks, the `no-stray-files` exception) and in t1's board; the other repositories take it as they gain sources (§9).
+- **Amended by:** [RFC 0023](0023-flex-circuits-in-the-hardware-harness.md) (§5: a flex board's `kicad-pcb` source adds its stiffener, bend and coverlay layers, and may add a `folded` view)
 - **Date:** 2026-10-29
 - **Affected repositories:** tools (the `render` tool and the hooks), workspace (the templates block that rolls the hooks out), t1 (the board's outputs first; case and faceplates when they have sources), hats, libs (when they declare outputs)
 

@@ -42,6 +42,7 @@ Generated from each RFC's title and status (`odapkit docs index text --readme RE
 | [RFC 0020: One input model for the device and the host](text/0020-input-wire-model.md) | Accepted (2026-10-27). |
 | [RFC 0021: Committed visual outputs](text/0021-committed-visual-outputs.md) | Accepted (2026-10-29, maintainer approval). Implemented in tools (`odw render`, the `outputs-current` and `outputs-regenerate` hooks, the `no-stray-files` exception) and in t1's board; the other repositories take it as they gain sources (§9). |
 | [RFC 0022: A crate's folder is its name](text/0022-crate-folders-are-crate-names.md) | Accepted (2026-12-22, maintainer approval). |
+| [RFC 0023: Flex circuits in the hardware harness](text/0023-flex-circuits-in-the-hardware-harness.md) | Accepted (2026-12-22, maintainer approval). |
 <!-- index:end -->
 
 ## Accepted RFCs recorded here
@@ -53,6 +54,7 @@ This repository has no `docs/`, so it records here the outcome of each accepted 
 - [RFC 0017](text/0017-naming-and-topology.md): this repository keeps its name and is its own root, `rfcs`.
 - [RFC 0018](text/0018-digital-thread.md): RFC 0010 names it in its **Amended by** line: Q stays the quality scale, and the HAT compatibility levels L1–L3 in RFC 0010's open question read C1–C3.
 - [RFC 0019](text/0019-versioning-and-releases.md): the template asks a change to an interface for the version it produces, written `<iface>/vN.M` (RFC 0019 §4).
+- [RFC 0023](text/0023-flex-circuits-in-the-hardware-harness.md): RFC 0021 names it in its **Amended by** line (§3 output set for flex boards).
 
 ## License
 
