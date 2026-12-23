@@ -15,7 +15,7 @@ The **OpenDAP Protocol** is how a listener's devices work together: the T1, othe
 - files, updates, backups and diagnostics;
 - pairing, between devices of the same owner or household.
 
-It runs over IP on whatever link is present (the LAN, the T1's own access point, or USB networking), finds devices with DNS-SD, and authenticates every peer by a key recorded at pairing. On the device it exposes the same versioned `org.opendap.*` interfaces Blackbird OS already uses ([system ADR 0002](https://github.com/opendap-project/blackbird/blob/main/system/docs/adr/0002-system-architecture.md)), so a feature is defined once and every surface reaches it. It never requires an account, an online service or Bluetooth. Version 0 is the first version, developed until the maintainers accept it.
+It runs over IP on whatever link is present (the LAN, the T1's own access point, or USB networking), finds devices with DNS-SD, and authenticates every peer by a key recorded at pairing. On the device it exposes the same versioned `org.opendap.*` interfaces Blackbird OS already uses ([system ADR 0002](https://github.com/opendap-project/blackbird/blob/main/docs/adr/0002-system-architecture.md)), so a feature is defined once and every surface reaches it. It never requires an account, an online service or Bluetooth. Version 0 is the first version, developed until the maintainers accept it.
 
 ## Motivation
 
@@ -35,7 +35,7 @@ Background:
 
 - no existing protocol covers the whole job: discovery, pairing, library and playback state, sync, transfer, control and updates between a device and every surface;
 - ecosystems of this kind have failed on security, updates and longevity, so those come first;
-- the [user-facing conventions spec](https://github.com/opendap-project/blackbird/blob/main/system/docs/specs/user-facing-conventions.md).
+- the [user-facing conventions spec](https://github.com/opendap-project/blackbird/blob/main/docs/specs/user-facing-conventions.md).
 
 Without one protocol, each surface would talk to the device its own way. Features would be duplicated per surface, and the KDE Connect lesson would repeat: CVE-2025-66270 is one ambiguous handshake shared by five implementations ([KDE advisory](https://kde.org/info/security/advisory-20251128-1.txt)).
 
