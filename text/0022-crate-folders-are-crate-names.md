@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (2026-12-22, maintainer approval).
 - **Date:** 2026-12-22
-- **Affected repositories:** rfcs (amends RFC 0017 §3 and its Annex A), blackbird (the [Rust crate architecture](https://github.com/opendap-project/blackbird/blob/main/docs/specs/rust-crate-architecture.md) §6, and the layout of `system/` and `emulator/`), host (`crates/` folds into the root), tools (the `odw` dispatch crate, the `odw crates` check and its shared hook)
+- **Affected repositories:** rfcs (amends RFC 0017 §3 and its Annex A), blackbird (the [Rust crate architecture](https://github.com/opendap-project/workspace/blob/main/docs/specs/rust-crate-architecture.md) §6, and the layout of `system/` and `emulator/`), host (`crates/` folds into the root), tools (the `odw` dispatch crate, the `odw crates` check and its shared hook)
 
 ## Summary
 
@@ -11,7 +11,7 @@
 ## Motivation
 
 - **Names from the hierarchy (RFC 0017 §1.1)** only hold if the hierarchy is the folders. A `crates/` level is a kind, like a `python/` or `docs/` folder at a root: it says what a thing is made of, not where it belongs.
-- **Contexts hide in flat folders.** `blackbird/system/crates/` holds 16 crates of five contexts (apps, UI runtime, services, bus, device and platform), and the composer's model, core and adapters will add more. The [Rust crate architecture](https://github.com/opendap-project/blackbird/blob/main/docs/specs/rust-crate-architecture.md) groups a context's layers as crates inside the context's folder; a flat `crates/` folder cannot show that.
+- **Contexts hide in flat folders.** `blackbird/system/crates/` holds 16 crates of five contexts (apps, UI runtime, services, bus, device and platform), and the composer's model, core and adapters will add more. The [Rust crate architecture](https://github.com/opendap-project/workspace/blob/main/docs/specs/rust-crate-architecture.md) groups a context's layers as crates inside the context's folder; a flat `crates/` folder cannot show that.
 - **Drift is silent.** Of the 29 crates in the public repositories on 2026-12-22, only one (`host/cli`, `opendap-host-cli`) sits at the folder its name gives; the other 28 sit under a `crates/` level, 20 of them under the old `odap-` and `opendap-` folder names, and nothing reports it.
 
 ## Proposal
