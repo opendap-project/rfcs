@@ -2,11 +2,11 @@
 
 - **Status:** Draft
 - **Date:** 2026-12-26
-- **Affected repositories:** t1 (`product`: the two specs become generated from records), blackbird (the status LED app, the input thresholds and the tests that measure the budgets read the records instead of restating them), tools (the schemas and the generator, if the schemas are tool formats; the verification tools read the budgets), rfcs (this RFC)
+- **Affected repositories:** t1 (`product`: the two specs become generated from records), blackbird (`opendap.device-description` gains a controls and status LED section; the status LED app and the input thresholds read it instead of restating the values), tools (`opendap.experience-budgets/v1` in `tools/schemas`; the verification tools read the budgets), rfcs (this RFC)
 
 ## Summary
 
-The T1's experience budgets (T1-048) and its controls and status LED (T1-043, T1-044) are today two Markdown specs in `t1/product/docs/specs/`. Blackbird OS restates their values in its own code and data. This RFC turns both specs into **records**, in the sense of [RFC 0018](0018-digital-thread.md): data files with a published schema, owned by `t1/product`, whose tables in the specs are generated from them and checked. Blackbird OS and the verification tools then consume the records instead of copying them. The values do not change: every value moves as the specs state it today, Draft status included. How Blackbird OS consumes the records, and where the schemas live, are open questions for their owners.
+The T1's experience budgets (T1-048) and its controls and status LED (T1-043, T1-044) are today two Markdown specs in `t1/product/docs/specs/`. Blackbird OS restates their values in its own code and data. This RFC turns both specs into **records**, in the sense of [RFC 0018](0018-digital-thread.md): data files with a published schema, owned by `t1/product`, whose tables in the specs are generated from them and checked. Blackbird OS and the verification tools then consume the records instead of copying them. The values do not change: every value moves as the specs state it today, Draft status included. How Blackbird OS consumes the records, and where the schemas live are proposed in §3 and left open for the maintainers.
 
 ## Motivation
 
@@ -34,15 +34,22 @@ The T1's experience budgets (T1-048) and its controls and status LED (T1-043, T1
 
 ### 2. Consumers
 
-- **Blackbird OS** reads the controls and status LED record instead of its copies (the open questions for the Blackbird OS owners settle how).
+- **Blackbird OS** reads the controls and status LED record instead of its copies (§3 and the first open question).
 - **The verification tools** that run TK-016 and TK-017 name budget metrics by id and read their limits from the record; a result says which limit it met (`opendap.check-result/v1`).
 - **Faceplates** that add controls keep reporting them through the faceplate interface. This RFC covers only the four body buttons and the status LED, as the spec does.
 
-### 3. Interfaces
+### 3. Schemas (proposed)
 
-No interface changes version in this RFC. If question 1 of the Blackbird OS owners extends the device description, that change states its `opendap.device-description` version in Blackbird OS ([RFC 0019](0019-versioning-and-releases.md) §4).
+Each schema lives in the domain that owns its format, with good and bad fixtures and a spec section, changed together ([RFC 0018](0018-digital-thread.md) §3). The data stays in `t1/product` in both cases.
 
-### 4. Order
+- **Controls and status LED:** a section of `opendap.device-description/v1` in Blackbird OS, with no new top-level schema. `t1` writes the T1's controls and status LED as that section of its device description, and Blackbird OS and the tools read the same record (SYS-040). A separate `opendap.controls/v1` under `blackbird/schemas` only if a field turns out that the device description cannot carry.
+- **Experience budgets:** `opendap.experience-budgets/v1` in `tools/schemas`, a record like the requirements, read by checks. It moves to Blackbird OS only if the OS reads it at runtime.
+
+### 4. Interfaces
+
+The device description gains a section, so its new version is stated in Blackbird OS when the schema changes ([RFC 0019](0019-versioning-and-releases.md) §4). No other interface changes.
+
+### 5. Order
 
 1. The schemas and the two records, with the generated tables identical to today's text apart from formatting (`t1`).
 2. Blackbird OS switches each copy to the record, one at a time, with its tests unchanged.
@@ -50,15 +57,17 @@ No interface changes version in this RFC. If question 1 of the Blackbird OS owne
 
 ## Alternatives
 
-- **Keep the specs as Markdown.** The copies stay and keep drifting (§Motivation).
-- **Blackbird OS owns the values.** The input thresholds and the LED table are OS behaviour, so they could be OS defaults. But the budgets and the LED meanings are product requirements (T1-043, T1-044, T1-048), and the button combinations depend on the T1's four buttons. A device without them has another table. The second open question for the Blackbird OS owners keeps this open for the thresholds, where the OS already has its own data file.
-- **One record for both specs.** The budgets are read by tests, and the controls and LED by the running OS. Two records keep each consumer reading only what it needs.
+Options listed for the maintainers to judge; none is chosen here.
+
+- Keep the two specs as Markdown, with the copies in Blackbird OS as they are.
+- Blackbird OS owns the values (the input thresholds and the LED table as OS defaults), and the product specs refer to them.
+- One record for both specs instead of two.
 
 ## Open questions
 
-For the Blackbird OS owners:
+For the maintainers (Blackbird OS):
 
-1. **How does the running OS get the LED table and the press timings?** The options:
+1. **How does the running OS get the LED table and the press timings?** The options (§3 proposes (a)):
    - (a) In the device description, beside `indicators`, so each device carries its table (SYS-040), with the T1's description generated from the record.
    - (b) Generated into the OS at build time from the tagged `t1` export, as `ui/input` generates `thresholds.rs` today.
    - (c) Read from the record installed with the device's hardware-support layer.
@@ -66,7 +75,7 @@ For the Blackbird OS owners:
 3. **The LED's colours.** The spec gives colour families (red, amber, green, blue, white); `statusled` holds RGB values for them. Are the RGB values the OS's, the device's (an LED's colour depends on the part), or the record's?
 4. **The budget tests.** Do the tests that measure the budgets on the virtual T1 live with Blackbird OS (its tests) or with the tools (`odw verify`), reading the same record either way?
 
-For the maintainers of the tools and the schemas:
+For the maintainers (tools and schemas):
 
-1. **Where do the two schemas live?** RFC 0018 §3 gives one home per owner: tool formats with the tools, OS formats with Blackbird OS, developer contracts in the devkit. These records are product data owned by `t1`, read by both Blackbird OS and the tools. The candidates are `tools/schemas`, `blackbird/schemas` (or the device description's schema, if the first question for the Blackbird OS owners chooses (a)), and the generator that goes with them.
-2. **Names.** The schema names proposed are `opendap.experience-budgets/v1` and `opendap.controls/v1`.
+1. **The schema homes of §3.** Proposed as above; confirmed with the first question.
+2. **Names.** `opendap.experience-budgets/v1` for the budgets; for the controls, a section name in the device description.
