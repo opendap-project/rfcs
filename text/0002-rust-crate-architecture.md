@@ -1,6 +1,6 @@
 # RFC 0002: Rust crate architecture standard
 
-- **Status:** Accepted (2026-10-22).
+- **Status:** Implemented (2026-12-31). Accepted (2026-10-22).
 - **Date:** 2026-10-22
 - **Affected repositories:** system, blackbird-os, toolkit-cli (and the other toolkit repositories that ship Rust), desktop
 

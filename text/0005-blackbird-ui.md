@@ -1,6 +1,6 @@
 # RFC 0005: Rename ui-components to Blackbird UI
 
-- **Status:** Accepted (2026-10-23).
+- **Status:** Implemented (2026-12-31). Accepted (2026-10-23).
 - **Date:** 2026-10-23
 - **Affected repositories:**
   - ui-components (becomes blackbird-ui);

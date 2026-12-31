@@ -1,6 +1,6 @@
 # RFC 0025: The T1 HAT mount as a T1 interface
 
-- **Status:** Accepted (2026-12-31, maintainer approval).
+- **Status:** Implemented (2026-12-31). Accepted (2026-12-31, maintainer approval).
 - **Date:** 2026-12-31
 - **Affected repositories:** t1 (`interfaces/`: a new interface, `hat-mount`, with its data and checks; the board's HAT flat cable spec and the main board generator read it), hats (`standard/`: interface v2 §5.1, §5.2, §9.2 and §11 lose what only the T1 implements; `power.toml` and its schema lose the `t1_flat_cable_contacts` fields), rfcs (this RFC)
 

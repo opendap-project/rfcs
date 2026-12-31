@@ -1,6 +1,6 @@
 # RFC 0022: A crate's folder is its name
 
-- **Status:** Accepted (2026-12-22, maintainer approval).
+- **Status:** Implemented (2026-12-31). Accepted (2026-12-22, maintainer approval).
 - **Date:** 2026-12-22
 - **Affected repositories:** rfcs (amends RFC 0017 §3 and its Annex A), blackbird (the [Rust crate architecture](https://github.com/opendap-project/workspace/blob/main/docs/specs/rust-crate-architecture.md) §6, and the layout of `system/` and `emulator/`), host (`crates/` folds into the root), tools (the `odw` dispatch crate, the `odw crates` check and its shared hook)
 

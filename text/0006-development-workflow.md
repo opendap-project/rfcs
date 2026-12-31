@@ -1,6 +1,6 @@
 # RFC 0006: Development workflow: build on the host, run on the device
 
-- **Status:** Accepted (2026-10-23).
+- **Status:** Implemented (2026-12-31). Accepted (2026-10-23).
 - **Date:** 2026-10-23
 - **Affected repositories:**
   - toolkit-host (the [development workflow spec](https://github.com/opendap-project/tools/blob/main/env/docs/guides/maintainers/development-workflow.md), `Brewfile`, `setup.sh`);

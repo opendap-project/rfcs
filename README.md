@@ -21,17 +21,17 @@ Generated from each RFC's title and status (`odw docs index text --readme README
 | Document | Status |
 |---|---|
 | [RFC 0001: Faceplate interface v0 pinout, defined by function](text/0001-faceplate-interface-v0-pinout.md) | Accepted (2026-10-22). |
-| [RFC 0002: Rust crate architecture standard](text/0002-rust-crate-architecture.md) | Accepted (2026-10-22). |
-| [RFC 0003: Rename OpenDAP OS to Blackbird OS](text/0003-blackbird-os.md) | Accepted (2026-10-23). |
+| [RFC 0002: Rust crate architecture standard](text/0002-rust-crate-architecture.md) | Implemented (2026-12-31). Accepted (2026-10-22). |
+| [RFC 0003: Rename OpenDAP OS to Blackbird OS](text/0003-blackbird-os.md) | Implemented (2026-12-31). Accepted (2026-10-23). |
 | [RFC 0004: OpenDAP Protocol, version 0](text/0004-opendap-protocol.md) | Accepted (2026-10-23). Bench checks remain, listed at the end. |
-| [RFC 0005: Rename ui-components to Blackbird UI](text/0005-blackbird-ui.md) | Accepted (2026-10-23). |
-| [RFC 0006: Development workflow: build on the host, run on the device](text/0006-development-workflow.md) | Accepted (2026-10-23). |
-| [RFC 0007: Virtual devices in their own repository](text/0007-virtual-devices.md) | Accepted (2026-10-23). |
+| [RFC 0005: Rename ui-components to Blackbird UI](text/0005-blackbird-ui.md) | Implemented (2026-12-31). Accepted (2026-10-23). |
+| [RFC 0006: Development workflow: build on the host, run on the device](text/0006-development-workflow.md) | Implemented (2026-12-31). Accepted (2026-10-23). |
+| [RFC 0007: Virtual devices in their own repository](text/0007-virtual-devices.md) | Implemented (2026-12-31). Accepted (2026-10-23). |
 | [RFC 0008: Repositories by audience and domain](text/0008-repository-restructure.md) | Accepted (2026-10-23). |
-| [RFC 0009: odapkit, the maintainers' command, and its boundary with opendap](text/0009-odapkit.md) | Accepted (2026-10-23). |
+| [RFC 0009: odapkit, the maintainers' command, and its boundary with opendap](text/0009-odapkit.md) | Implemented (2026-12-31). Accepted (2026-10-23). |
 | [RFC 0010: Quality levels Q0–Q4, incremental and ratcheted](text/0010-quality-levels.md) | Accepted (2026-10-24). |
 | [RFC 0011: Feature blocks and hardware variants](text/0011-feature-blocks-and-variants.md) | Accepted (2026-10-24). |
-| [RFC 0012: The composer and the OS Shell](text/0012-composer-and-os-shell.md) | Accepted (2026-10-24). |
+| [RFC 0012: The composer and the OS Shell](text/0012-composer-and-os-shell.md) | Implemented (2026-12-31). Accepted (2026-10-24). |
 | [RFC 0013: Faceplate interface v1](text/0013-faceplate-interface-v1.md) | Accepted (2026-10-24). |
 | [RFC 0014: HAT interface v2: HATs are USB only](text/0014-hat-interface-v2-usb-only.md) | Accepted (2026-10-25), with [hat-standard ADR 0006](https://github.com/opendap-project/hats/blob/main/standard/docs/adr/0006-hats-are-usb-only.md). Recorded in hat-standard, board and hat-camera; the other repository changes below are listed, not applied. |
 | [RFC 0015: HAT connector: pogo field, Mill-Max 0965, and the USB-C port HAT](text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md) | Accepted (2026-10-25). Applied in hat-standard, board and t1; the case changes are listed, not applied. |
@@ -39,12 +39,12 @@ Generated from each RFC's title and status (`odw docs index text --readme README
 | [RFC 0017: Naming and topology: one repository per root, names from the hierarchy](text/0017-naming-and-topology.md) | Accepted (2026-10-27). The rules apply to each root at its cut (§7); until a root is cut, its repositories keep today's names. |
 | [RFC 0018: The digital thread: records, owners and schemas](text/0018-digital-thread.md) | Accepted (2026-10-27). The records are applied one document at a time (§4 rule 4); the repository changes in §8 are listed, not applied. |
 | [RFC 0019: Versioning and releases](text/0019-versioning-and-releases.md) | Accepted (2026-10-27). Nothing is tagged yet; the repository changes in §11 are listed, not applied. |
-| [RFC 0020: One input model for the device and the host](text/0020-input-wire-model.md) | Accepted (2026-10-27). |
+| [RFC 0020: One input model for the device and the host](text/0020-input-wire-model.md) | Implemented (2026-12-31). Accepted (2026-10-27). |
 | [RFC 0021: Committed visual outputs](text/0021-committed-visual-outputs.md) | Accepted (2026-10-29, maintainer approval). Implemented in tools (`odw render`, the `outputs-current` and `outputs-regenerate` hooks, the `no-stray-files` exception) and in t1's board; the other repositories take it as they gain sources (§9). |
-| [RFC 0022: A crate's folder is its name](text/0022-crate-folders-are-crate-names.md) | Accepted (2026-12-22, maintainer approval). |
+| [RFC 0022: A crate's folder is its name](text/0022-crate-folders-are-crate-names.md) | Implemented (2026-12-31). Accepted (2026-12-22, maintainer approval). |
 | [RFC 0023: Flex circuits in the hardware harness](text/0023-flex-circuits-in-the-hardware-harness.md) | Accepted (2026-12-22, maintainer approval). |
 | [RFC 0024: Experience budgets, controls and status LED as records](text/0024-experience-budgets-and-status-led-as-records.md) | Accepted (2026-12-31, maintainer approval). |
-| [RFC 0025: The T1 HAT mount as a T1 interface](text/0025-the-t1-hat-mount-as-a-t1-interface.md) | Accepted (2026-12-31, maintainer approval). |
+| [RFC 0025: The T1 HAT mount as a T1 interface](text/0025-the-t1-hat-mount-as-a-t1-interface.md) | Implemented (2026-12-31). Accepted (2026-12-31, maintainer approval). |
 <!-- index:end -->
 
 ## Accepted RFCs recorded here

@@ -1,6 +1,6 @@
 # RFC 0007: Virtual devices in their own repository
 
-- **Status:** Accepted (2026-10-23).
+- **Status:** Implemented (2026-12-31). Accepted (2026-10-23).
 - **Date:** 2026-10-23
 - **Affected repositories:**
   - virtual-devices (new);

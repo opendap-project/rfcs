@@ -1,6 +1,6 @@
 # RFC 0020: One input model for the device and the host
 
-- **Status:** Accepted (2026-10-27).
+- **Status:** Implemented (2026-12-31). Accepted (2026-10-27).
 - **Date:** 2026-10-27
 - **Affected repositories:** system (the crate's home, its users on the device), cli (the host's model re-exports it), virtual-devices (the simulator window, through cli)
 - **Related:** [RFC 0004](0004-opendap-protocol.md) (the OpenDAP Protocol), [RFC 0017](0017-naming-and-topology.md) (names; the crate's name at the `blackbird` cut), [RFC 0019](0019-versioning-and-releases.md) (schema versions)
