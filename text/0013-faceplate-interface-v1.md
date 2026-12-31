@@ -1,6 +1,7 @@
 # RFC 0013: Faceplate interface v1
 
 - **Status:** Accepted (2026-10-24).
+- **Amended by:** [RFC 0026](0026-faceplate-pinout-v2.md) (contact positions: pinout v2)
 - **Completes:** [RFC 0001](0001-faceplate-interface-v0-pinout.md)
 - **Date:** 2026-10-24 (numbered 0013: 0012 was already taken by the composer RFC)
 - **Affected repositories:** t1 (owner of the interface), board, system, faceplate-touch, faceplate-classic, faceplate-cassette, toolkit-verify.
