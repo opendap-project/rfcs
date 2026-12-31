@@ -27,8 +27,8 @@ repos:
   - repo: local
     hooks:
       - id: rfc-index
-        name: RFC index current (odapkit docs index --check)
-        entry: odapkit docs index text --readme README.md --check
+        name: RFC index current (odw docs index --check)
+        entry: odw docs index text --readme README.md --check
         language: system
         pass_filenames: false
         files: ^(text/|README\.md$)
