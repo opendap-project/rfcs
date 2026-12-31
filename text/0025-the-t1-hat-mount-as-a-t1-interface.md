@@ -1,6 +1,6 @@
 # RFC 0025: The T1 HAT mount as a T1 interface
 
-- **Status:** Draft
+- **Status:** Accepted (2026-12-31, maintainer approval).
 - **Date:** 2026-12-31
 - **Affected repositories:** t1 (`interfaces/`: a new interface, `hat-mount`, with its data and checks; the board's HAT flat cable spec and the main board generator read it), hats (`standard/`: interface v2 §5.1, §5.2, §9.2 and §11 lose what only the T1 implements; `power.toml` and its schema lose the `t1_flat_cable_contacts` fields), rfcs (this RFC)
 
@@ -35,7 +35,7 @@ HAT interface v2 is the standard every device and every HAT meets: the pogo fiel
 - **§5.1** loses the DF40 column and the DF40 margin row; `power.toml` and `power.schema.json` lose `t1_flat_cable_contacts` and `t1_flat_cable_contacts_extra`, and the tool its column.
 - **§5.2** keeps the rule (a device offers only what it can supply and accepts only what its input path is rated for); the T1 bullet becomes one sentence linking the T1's capabilities in t1.
 - **§11** item 5 (DF40 contact numbering) moves to the t1 interface; item 1 keeps the coupon and names the device's own path generically.
-- Interface v2 stays revision 2.0, Draft: nothing a HAT or a device must do changes (RFC 0019 §4).
+- Interface v2 stays `hat-v2/v2.0`, Draft and compatible: nothing a HAT or a device must do changes (RFC 0019 §4). The new T1 interface is `hat-mount/v1.0`, Draft; it carries `hat-v2/v2.0`.
 
 ### 3. Order
 

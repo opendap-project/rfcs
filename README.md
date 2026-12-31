@@ -44,7 +44,7 @@ Generated from each RFC's title and status (`odw docs index text --readme README
 | [RFC 0022: A crate's folder is its name](text/0022-crate-folders-are-crate-names.md) | Accepted (2026-12-22, maintainer approval). |
 | [RFC 0023: Flex circuits in the hardware harness](text/0023-flex-circuits-in-the-hardware-harness.md) | Accepted (2026-12-22, maintainer approval). |
 | [RFC 0024: Experience budgets, controls and status LED as records](text/0024-experience-budgets-and-status-led-as-records.md) | Accepted (2026-12-31, maintainer approval). |
-| [RFC 0025: The T1 HAT mount as a T1 interface](text/0025-the-t1-hat-mount-as-a-t1-interface.md) | Draft |
+| [RFC 0025: The T1 HAT mount as a T1 interface](text/0025-the-t1-hat-mount-as-a-t1-interface.md) | Accepted (2026-12-31, maintainer approval). |
 <!-- index:end -->
 
 ## Accepted RFCs recorded here
