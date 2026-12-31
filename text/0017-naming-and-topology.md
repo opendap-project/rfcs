@@ -1,6 +1,6 @@
 # RFC 0017: Naming and topology: one repository per root, names from the hierarchy
 
-- **Status:** Accepted (2026-10-27). The rules apply to each root at its cut (§7); until a root is cut, its repositories keep today's names.
+- **Status:** Implemented (2026-12-31). Accepted (2026-10-27). The rules applied to each root at its cut (§7).
 - **Amended by:** [RFC 0022](0022-crate-folders-are-crate-names.md) (§3 Rust crate: the rule is two-way, a crate's folder is its name without the workspace's `crate-prefix`; Annex A: `host` holds `cli/`, `desktop/` and the shared crates' folders, with no `crates/` level)
 - **Date:** 2026-10-27
 - **Affected repositories:** every public repository: workspace, rfcs, claude-plugins, .github; blackbird-os, system, blackbird-ui, virtual-devices (to the `blackbird` root); t1, board, case, faceplate-touch, faceplate-classic, faceplate-cassette (to the `t1` root); hat-standard, hat-camera, hat-nas, hat-oscilloscope, hat-outdoor, hat-powerbank, hat-radio, hat-recorder, hat-vna (to the `hats` root); kicad-lib, parts-lib, freecad-lib, blender-lib (to the `libs` root); toolkit-host, toolkit-image, toolkit-hardware, toolkit-verify, toolkit-hooks (to the `tools` root); cli, desktop (to the `host` root).

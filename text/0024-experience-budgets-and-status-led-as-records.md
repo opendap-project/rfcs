@@ -1,6 +1,6 @@
 # RFC 0024: Experience budgets, controls and status LED as records
 
-- **Status:** Accepted (2026-12-31, maintainer approval).
+- **Status:** Implemented (2026-12-31). Accepted (2026-12-31, maintainer approval).
 - **Date:** 2026-12-31
 - **Affected repositories:** t1 (`product`: two records with their schemas; the tables of the two specs are generated from them and checked), blackbird (`opendap.device-description/v1` gains two optional sections; the status LED app and the input thresholds read them instead of restating the values), tools (the verification tools read the budgets from t1's export), rfcs (this RFC)
 

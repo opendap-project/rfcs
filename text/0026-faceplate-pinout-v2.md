@@ -1,6 +1,6 @@
 # RFC 0026: Faceplate pinout v2, each DSI pair on one row of the FH35C
 
-- **Status:** Accepted (2026-12-31, maintainer approval).
+- **Status:** Implemented (2026-12-31). Accepted (2026-12-31, maintainer approval).
 - **Amended by:** [RFC 0027](0027-faceplate-interface-v3-privacy-indicator.md) (contact 38: PRIV_IND)
 - **Amends:** [RFC 0013](0013-faceplate-interface-v1.md) (contact positions); [RFC 0001](0001-faceplate-interface-v0-pinout.md) keeps its groups
 - **Date:** 2026-12-31
