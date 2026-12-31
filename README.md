@@ -43,7 +43,7 @@ Generated from each RFC's title and status (`odw docs index text --readme README
 | [RFC 0021: Committed visual outputs](text/0021-committed-visual-outputs.md) | Accepted (2026-10-29, maintainer approval). Implemented in tools (`odw render`, the `outputs-current` and `outputs-regenerate` hooks, the `no-stray-files` exception) and in t1's board; the other repositories take it as they gain sources (§9). |
 | [RFC 0022: A crate's folder is its name](text/0022-crate-folders-are-crate-names.md) | Accepted (2026-12-22, maintainer approval). |
 | [RFC 0023: Flex circuits in the hardware harness](text/0023-flex-circuits-in-the-hardware-harness.md) | Accepted (2026-12-22, maintainer approval). |
-| [RFC 0024: Experience budgets, controls and status LED as records](text/0024-experience-budgets-and-status-led-as-records.md) | Draft |
+| [RFC 0024: Experience budgets, controls and status LED as records](text/0024-experience-budgets-and-status-led-as-records.md) | Accepted (2026-12-31, maintainer approval). |
 <!-- index:end -->
 
 ## Accepted RFCs recorded here
