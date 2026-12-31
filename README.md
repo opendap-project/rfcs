@@ -46,6 +46,7 @@ Generated from each RFC's title and status (`odw docs index text --readme README
 | [RFC 0024: Experience budgets, controls and status LED as records](text/0024-experience-budgets-and-status-led-as-records.md) | Accepted (2026-12-31, maintainer approval). |
 | [RFC 0025: The T1 HAT mount as a T1 interface](text/0025-the-t1-hat-mount-as-a-t1-interface.md) | Implemented (2026-12-31). Accepted (2026-12-31, maintainer approval). |
 | [RFC 0026: Faceplate pinout v2, each DSI pair on one row of the FH35C](text/0026-faceplate-pinout-v2.md) | Accepted (2026-12-31, maintainer approval). |
+| [RFC 0027: Faceplate interface v3, contact 38 becomes PRIV_IND](text/0027-faceplate-interface-v3-privacy-indicator.md) | Accepted (2026-12-31, maintainer approval). |
 <!-- index:end -->
 
 ## Accepted RFCs recorded here
@@ -60,6 +61,7 @@ This repository has no `docs/`, so it records here the outcome of each accepted 
 - [RFC 0022](text/0022-crate-folders-are-crate-names.md): RFC 0017 names it in its **Amended by** line (§3 Rust crate names and Annex A's `host` layout).
 - [RFC 0023](text/0023-flex-circuits-in-the-hardware-harness.md): RFC 0021 names it in its **Amended by** line (§3 output set for flex boards).
 - [RFC 0026](text/0026-faceplate-pinout-v2.md): RFC 0013 names it in its **Amended by** line (contact positions).
+- [RFC 0027](text/0027-faceplate-interface-v3-privacy-indicator.md): RFC 0013 and RFC 0026 name it in their **Amended by** lines (contact 38).
 - [RFC 0024](text/0024-experience-budgets-and-status-led-as-records.md) and [RFC 0025](text/0025-the-t1-hat-mount-as-a-t1-interface.md): this repository holds their text; they amend no earlier RFC.
 
 ## License
