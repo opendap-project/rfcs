@@ -56,7 +56,9 @@ This repository has no `docs/`, so it records here the outcome of each accepted 
 - [RFC 0017](text/0017-naming-and-topology.md): this repository keeps its name and is its own root, `rfcs`.
 - [RFC 0018](text/0018-digital-thread.md): RFC 0010 names it in its **Amended by** line: Q stays the quality scale, and the HAT compatibility levels L1–L3 in RFC 0010's open question read C1–C3.
 - [RFC 0019](text/0019-versioning-and-releases.md): the template asks a change to an interface for the version it produces, written `<iface>/vN.M` (RFC 0019 §4).
+- [RFC 0022](text/0022-crate-folders-are-crate-names.md): RFC 0017 names it in its **Amended by** line (§3 Rust crate names and Annex A's `host` layout).
 - [RFC 0023](text/0023-flex-circuits-in-the-hardware-harness.md): RFC 0021 names it in its **Amended by** line (§3 output set for flex boards).
+- [RFC 0024](text/0024-experience-budgets-and-status-led-as-records.md) and [RFC 0025](text/0025-the-t1-hat-mount-as-a-t1-interface.md): this repository holds their text; they amend no earlier RFC.
 
 ## License
 
