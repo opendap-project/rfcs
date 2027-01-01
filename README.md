@@ -47,6 +47,7 @@ Generated from each RFC's title and status (`odw docs index text --readme README
 | [RFC 0025: The T1 HAT mount as a T1 interface](text/0025-the-t1-hat-mount-as-a-t1-interface.md) | Implemented (2026-12-31). Accepted (2026-12-31, maintainer approval). |
 | [RFC 0026: Faceplate pinout v2, each DSI pair on one row of the FH35C](text/0026-faceplate-pinout-v2.md) | Implemented (2026-12-31). Accepted (2026-12-31, maintainer approval). |
 | [RFC 0027: Faceplate interface v3, contact 38 becomes PRIV_IND](text/0027-faceplate-interface-v3-privacy-indicator.md) | Accepted (2026-12-31, maintainer approval). |
+| [RFC 0028: odw follows the component's pin](text/0028-odw-follows-the-component-pin.md) | Draft |
 <!-- index:end -->
 
 ## Accepted RFCs recorded here
