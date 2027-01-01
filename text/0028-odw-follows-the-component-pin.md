@@ -74,7 +74,7 @@ The dispatcher implements this in its own crate (`workspace/dispatch`), through 
 
 ### 3. Provisioning
 
-**First use.** A pinned worktree is made on first use from the workspace's tools clone, as `pinned_checkout` does today. It needs the tag locally: `odw update` fetches the tools clone's tags along with its fast-forward, and otherwise the error in §2 names the fix.
+**First use.** A pinned worktree is made on first use from the workspace's tools clone, as `pinned_checkout` does today. It needs the tag locally. Today `odw update` (`workspace/odw/clones.py`) runs `git fetch -q --no-recurse-submodules` only in a clone that is clean, on a branch and tracking an upstream. Git's default tag following then brings only the tags on the fetched history, and a dirty, detached or untracked clone is not fetched at all. This RFC changes `odw update` to run `git fetch --tags` in every clone before it decides whether to fast-forward. A fetch does not touch the work tree, so a dirty clone still gets its tags and keeps its changes. Where the tag is still missing, the error in §2 names the fix.
 
 **`odw init` and `odw update`.** They provision ahead of use. After cloning or fast-forwarding, they read every `component.toml` in the workspace's roots and make the missing `.state/pins/tools@<tag>` and `.state/pins/libs@<tag>` worktrees, so the first hook run needs no network. `--json` lists what was made.
 
