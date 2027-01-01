@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Amends:** [RFC 0009](0009-odapkit.md) as amended by [RFC 0017](0017-naming-and-topology.md) (how `odw` chooses the tools checkout that runs a command)
 - **Date:** 2027-01-01
-- **Affected repositories:** tools (`workspace/dispatch`: the dispatcher; `core/docs/specs/command-standard.md` §3; `core/docs/specs/component-export.md`, `component.toml`; `workspace`'s `odw init`; every folder's `tools.toml` for the workspace-wide commands; `electronics/bin/odw-sch`), t1 (no call-site change; `case/component.toml`), rfcs (this RFC)
+- **Affected repositories:** tools (`workspace/dispatch`: the dispatcher; `core/docs/specs/command-standard.md` §3; `core/docs/specs/component-export.md`, `component.toml`; `workspace`'s `odw init`; every folder's `tools.toml` for the workspace-wide commands; `electronics/bin/odw-sch`), t1 (no call-site change; a `case/component.toml` that pins tools), rfcs (this RFC)
 
 ## Summary
 
@@ -17,7 +17,7 @@ A component records the tools release it consumes in `component.toml` (`[consume
   - Pre-commit hooks that call `odw` from `PATH`: `odw req render` (six), `odw component validate` (board and case exports), `odw docs changelog` and `odw variant catalog`.
   - The four case builds, which call `odw mech interfere` through `shutil.which("odw")`.
   - Three board studies that call `odw stackup` and `odw sim batch`.
-  - Two fab and flex scripts that took the workspace's `public/tools` in whatever state it was in. This is fixed in t1, where they now resolve the pin.
+  - Two fab and flex scripts that took the workspace's `public/tools` in whatever state it was in. Their fix, which resolves the pin in the scripts, is a separate t1 change.
 - The effect was seen on 2027-01-01. A t1 hook written for a tool new in tools v0.5.78 (`odw pcb panel`) failed with `unknown command panel`, because the workspace's tools clone was 29 commits behind. The same clone being ahead of a component's pin would have run checks the component never agreed to, silently.
 - Fixing each call site repeats the resolution in every repository and misses the next one. The dispatcher is the one place every call goes through.
 
@@ -27,7 +27,9 @@ A component records the tools release it consumes in `component.toml` (`[consume
 
 The dispatcher looks for `component.toml` in two places:
 
-- **The path arguments.** For each argument that names an existing path inside the workspace, the nearest `component.toml` at or above it, stopping at the path's repository root.
+- **The path arguments.** For each argument that names an existing path inside the workspace, the nearest `component.toml` at or above it, stopping at the path's repository root. Two kinds of path never count:
+  - a path under `<workspace>/.state/pins/`, since a pinned worktree is a release being read, not the component running;
+  - when the current folder is inside one of the workspace's repositories, a path in another repository, such as another repository's export or a libs checkout.
 - **The current folder.** The same search from the current folder, used only when no argument names such a path.
 
 The outcome:
@@ -48,13 +50,12 @@ The tag is the component's `[consumes] tools`.
 - the workspace's tools clone when its HEAD is the tag's commit;
 - else the detached worktree `<workspace>/.state/pins/tools@<tag>`, made from that clone on first use.
 
-Its error codes are kept:
+Its error codes are kept, except `workspace.pin_mismatch`, which the dispatcher replaces with a notice (explicit overrides, below):
 
 | Code | When | Fix the message names |
 |---|---|---|
 | `workspace.repo_not_found` | no tools clone | `odw init` |
 | `workspace.pin_unknown` | the clone lacks the tag | `git -C <tools> fetch --tags` |
-| `workspace.pin_mismatch` | a checkout named by `ODAP_TOOLS_DIR` is not at the tag | — |
 
 The dispatcher implements this in its own crate (`workspace/dispatch`), through its `Host` port, with the same rules and fixtures as the Python helper.
 
@@ -63,13 +64,15 @@ The dispatcher implements this in its own crate (`workspace/dispatch`), through 
 - `ODAP_TOOLS_DIR` set to the pinned checkout;
 - `ODAP_PINNED_TOOLS` set to the tag, so a tool that resolves the pin itself (`odw-sch`) sees it is already in the pinned release and does not hand over again.
 
+**Nested calls.** The dispatcher applies the same rule to itself. When `ODAP_PINNED_TOOLS` is set and `ODAP_TOOLS_DIR` is a checkout at that tag, the pin is already resolved: a pinned tool that runs `odw` again is dispatched from that checkout, with no component search, no override notice and no second hand-over. `ODAP_TOOLS_DIR` without `ODAP_PINNED_TOOLS`, or at another commit, is a caller's override (below).
+
 **Trust.** The pin only selects a tag of the workspace's own tools repository. A `component.toml` cannot name a path, a remote or another repository to run. The workspace stays `ODAP_WORKSPACE_DIR`, or the folder above the dispatcher that holds the manifest (command standard §3): the current folder still never chooses what runs.
 
 **A tool the pinned release lacks.** The run stops with `tool.not_in_pin`, naming the tool, the component and the tag, with the fix "pin a tools release that has `odw <tool>`". It never falls back to the workspace's tools: a component that runs a tool records the release it runs.
 
 **Explicit overrides:**
 
-- `ODAP_TOOLS_DIR` set by the caller names the checkout to use, and it must be at the pinned tag, as `pinned_checkout` requires today.
+- **`ODAP_TOOLS_DIR` set by the caller.** It names the checkout to use, as command standard §3 already makes it the root outside a workspace. The dispatcher runs that checkout's tool and prints one notice: `odw: ODAP_TOOLS_DIR overrides the <component> pin <tag> (<checkout> at <describe>)`. It does not stop with `workspace.pin_mismatch`. A caller that sets it, such as a push helper that runs the hooks from the working clone, chose that checkout explicitly. `pinned_checkout` keeps its check for the Python scripts that call it.
 - `ODAP_IGNORE_PINS=1` runs the workspace's tools for one command and prints a notice on every run. It is for developing tools against a component before a release exists. Hooks never set it.
 
 ### 3. Provisioning
@@ -100,7 +103,7 @@ A command run where no `component.toml` is found runs the workspace's tools, as 
 
 **tools:**
 
-- `workspace/dispatch`: component resolution (§1), the pinned release and its errors (§2), and the notice (§5). Tested with fixture workspaces (a component at a tag, two components that disagree, none, a missing tag, `ODAP_TOOLS_DIR` and `ODAP_IGNORE_PINS`).
+- `workspace/dispatch`: component resolution (§1), the pinned release and its errors (§2), and the notice (§5). Tested with fixture workspaces (a component at a tag, two components that disagree, none, a missing tag, a path under `.state/pins` or in another repository, a caller's `ODAP_TOOLS_DIR`, a nested call under `ODAP_PINNED_TOOLS`, and `ODAP_IGNORE_PINS`).
 - `core/docs/specs/command-standard.md` §3: the resolution and the `scope` field.
 - `core/docs/specs/component-export.md`: `[consumes] tools` is read by the dispatcher too.
 - `odw init` and `odw update`: provisioning (§3).
@@ -110,7 +113,7 @@ A command run where no `component.toml` is found runs the workspace's tools, as 
 **t1:**
 
 - No call site changes: its hooks, case builds and studies follow the pin through the dispatcher.
-- `case/component.toml` pins tools (landed with this RFC's motivation).
+- The case gets a `case/component.toml` that pins tools, so its builds follow a pin like the board's. It is a separate t1 change, needed whether or not this RFC is accepted.
 - The scripts that already resolve the pin themselves (`board/hardware/consumes.py`, the faceplate flex's `pcb/env.py`) stay. They run without `odw`, under KiCad's Python.
 
 **Other repositories** with a `component.toml` (`blackbird/emulator`, which pins `t1` only) change nothing until they pin tools.
